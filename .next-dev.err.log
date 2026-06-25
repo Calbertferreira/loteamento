@@ -1,0 +1,122 @@
+(node:24040) ExperimentalWarning: Support for loading ES Module in require() is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:12224) Warning: SECURITY WARNING: The SSL modes 'prefer', 'require', and 'verify-ca' are treated as aliases for 'verify-full'.
+In the next major version (pg-connection-string v3.0.0 and pg v9.0.0), these modes will adopt standard libpq semantics, which have weaker security guarantees.
+
+To prepare for this change:
+- If you want the current behavior, explicitly use 'sslmode=verify-full'
+- If you want libpq compatibility now, use 'uselibpqcompat=true&sslmode=require'
+
+See https://www.postgresql.org/docs/current/libpq-ssl.html for libpq SSL mode definitions.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[browser] Base UI: A component is changing the default value state of an uncontrolled FieldControl after being initialized. To suppress this warning opt to use a controlled FieldControl. 
+⨯ Error: Failed query: insert into "lead" ("id", "empresaId", "nome", "telefone", "email", "origem", "etapa", "responsavelId", "proximoContato", "observacoes", "ativo", "createdAt", "updatedAt", "deletedAt") values (default, $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, default, default, default) returning "id"
+params: 1,caio,2424234324,caio@teste.com,WHATSAPP,PRIMEIRO_CONTATO,2,2026-06-26T13:00:00.000Z,,true
+    at async criarLead (app\actions\mvp.ts:387:22)
+  385 |   const nome = formText(formData, "nome")
+  386 |   if (!nome) throw new Error("Nome do lead e obrigatorio")
+> 387 |   const [registro] = await db.insert(lead).values({
+      |                      ^
+  388 |     empresaId,
+  389 |     nome,
+  390 |     telefone: formNullable(formData, "telefone"), {
+  query: 'insert into "lead" ("id", "empresaId", "nome", "telefone", "email", "origem", "etapa", "responsavelId", "proximoContato", "observacoes", "ativo", "createdAt", "updatedAt", "deletedAt") values (default, $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, default, default, default) returning "id"',
+  params: [
+    1,
+    'caio',
+    '2424234324',
+    'caio@teste.com',
+    'WHATSAPP',
+    'PRIMEIRO_CONTATO',
+    2,
+    '2026-06-26T13:00:00.000Z',
+    null,
+    true
+  ],
+  digest: '3462754704',
+  [cause]: error: duplicate key value violates unique constraint "lead_pkey"
+      at async criarLead (app\actions\mvp.ts:387:22)
+    385 |   const nome = formText(formData, "nome")
+    386 |   if (!nome) throw new Error("Nome do lead e obrigatorio")
+  > 387 |   const [registro] = await db.insert(lead).values({
+        |                      ^
+    388 |     empresaId,
+    389 |     nome,
+    390 |     telefone: formNullable(formData, "telefone"), {
+    length: 177,
+    severity: 'ERROR',
+    code: '23505',
+    detail: 'Key (id)=(1) already exists.',
+    hint: undefined,
+    position: undefined,
+    internalPosition: undefined,
+    internalQuery: undefined,
+    where: undefined,
+    schema: 'public',
+    table: 'lead',
+    column: undefined,
+    dataType: undefined,
+    constraint: 'lead_pkey',
+    file: 'nbtinsert.c',
+    line: '667',
+    routine: '_bt_check_unique'
+  }
+}
+[browser] Uncaught Error: Failed query: insert into "lead" ("id", "empresaId", "nome", "telefone", "email", "origem", "etapa", "responsavelId", "proximoContato", "observacoes", "ativo", "createdAt", "updatedAt", "deletedAt") values (default, $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, default, default, default) returning "id"
+params: 1,caio,2424234324,caio@teste.com,WHATSAPP,PRIMEIRO_CONTATO,2,2026-06-26T13:00:00.000Z,,true
+    at NodePgPreparedQuery.queryWithCache (node_modules\.pnpm\drizzle-orm@0.45.2_@types+pg@8.20.0_kysely@0.29.2_pg@8.22.0\node_modules\src\pg-core\session.ts:73:11)
+    at <anonymous> (node_modules\.pnpm\drizzle-orm@0.45.2_@types+pg@8.20.0_kysely@0.29.2_pg@8.22.0\node_modules\src\node-postgres\session.ts:154:19)
+    at criarLead (app\actions\mvp.ts:387:22)
+    at form (unknown)
+    at LeadsPage (app\(app)\leads\page.tsx:32:11)
+  71 | 				return await query();
+  72 | 			} catch (e) {
+> 73 | 				throw new DrizzleQueryError(queryString, params, e as Error);
+     |       ^
+  74 | 			}
+  75 | 		}
+  76 |
+[browser] Uncaught Error: Base UI: MenuGroupContext is missing. Menu group parts must be used within <Menu.Group> or <Menu.RadioGroup>.
+    at DropdownMenuLabel (components/ui/dropdown-menu.tsx:45:20)
+    at UserMenu (components/user-menu.tsx:46:26)
+    at AppShell (components/app-shell.tsx:74:18)
+    at AppLayout (app\(app)\layout.tsx:20:5)
+  43 |           data-slot="dropdown-menu-content"
+  44 |           className={cn("z-50 max-h-(--available-height) w-(--anchor-width) min-w-32 origi...
+> 45 |           {...props}
+     |                    ^
+  46 |         />
+  47 |       </MenuPrimitive.Positioner>
+  48 |     </MenuPrimitive.Portal>
+[browser] Uncaught Error: Base UI: MenuGroupContext is missing. Menu group parts must be used within <Menu.Group> or <Menu.RadioGroup>.
+    at DropdownMenuLabel (components/ui/dropdown-menu.tsx:64:5)
+    at EmpresaSwitcher (components/empresa-switcher.tsx:69:9)
+    at AppShell (components/app-shell.tsx:44:9)
+    at AppLayout (app\(app)\layout.tsx:20:5)
+  62 | }) {
+  63 |   return (
+> 64 |     <MenuPrimitive.GroupLabel
+     |     ^
+  65 |       data-slot="dropdown-menu-label"
+  66 |       data-inset={inset}
+  67 |       className={cn(
+⚠ Found a change in next.config.mjs. Restarting the server to apply the changes...
+(node:780) Warning: SECURITY WARNING: The SSL modes 'prefer', 'require', and 'verify-ca' are treated as aliases for 'verify-full'.
+In the next major version (pg-connection-string v3.0.0 and pg v9.0.0), these modes will adopt standard libpq semantics, which have weaker security guarantees.
+
+To prepare for this change:
+- If you want the current behavior, explicitly use 'sslmode=verify-full'
+- If you want libpq compatibility now, use 'uselibpqcompat=true&sslmode=require'
+
+See https://www.postgresql.org/docs/current/libpq-ssl.html for libpq SSL mode definitions.
+(Use `node --trace-warnings ...` to show where the warning was created)
+⚠ Found a change in next.config.mjs. Restarting the server to apply the changes...
+(node:10476) Warning: SECURITY WARNING: The SSL modes 'prefer', 'require', and 'verify-ca' are treated as aliases for 'verify-full'.
+In the next major version (pg-connection-string v3.0.0 and pg v9.0.0), these modes will adopt standard libpq semantics, which have weaker security guarantees.
+
+To prepare for this change:
+- If you want the current behavior, explicitly use 'sslmode=verify-full'
+- If you want libpq compatibility now, use 'uselibpqcompat=true&sslmode=require'
+
+See https://www.postgresql.org/docs/current/libpq-ssl.html for libpq SSL mode definitions.
+(Use `node --trace-warnings ...` to show where the warning was created)

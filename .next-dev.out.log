@@ -1,0 +1,237 @@
+
+> my-project@0.1.0 dev C:\projetos\loteamento
+> next dev
+
+▲ Next.js 16.2.6 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://10.81.0.130:3000
+- Environments: .env
+✓ Ready in 1163ms
+
+ GET /sign-in 200 in 1166ms (next.js: 512ms, application-code: 653ms)
+ POST /api/auth/sign-up/email 403 in 4.1s (next.js: 4.0s, application-code: 47ms)
+ POST /api/auth/sign-up/email 200 in 2.4s (next.js: 24ms, application-code: 2.4s)
+ POST /api/auth/sign-in/email 200 in 1050ms (next.js: 33ms, application-code: 1016ms)
+ GET /sign-in 200 in 95ms (next.js: 6ms, application-code: 89ms)
+ POST /api/auth/sign-in/email 200 in 1023ms (next.js: 26ms, application-code: 998ms)
+ GET / 200 in 2.5s (next.js: 95ms, application-code: 2.4s)
+ GET / 200 in 610ms (next.js: 8ms, application-code: 602ms)
+ GET /corretores 200 in 2.4s (next.js: 1331ms, application-code: 1107ms)
+ POST /corretores 200 in 2.5s (next.js: 6ms, application-code: 2.5s)
+  └─ ƒ criarCorretor({}) in 1127ms app/actions/mvp.ts
+ POST /corretores 200 in 2.2s (next.js: 5ms, application-code: 2.2s)
+  └─ ƒ atualizarCorretor(2, {}) in 1106ms app/actions/mvp.ts
+✓ Compiled in 264ms
+ GET /corretores 200 in 1940ms (next.js: 388ms, application-code: 1552ms)
+ GET /corretores 200 in 565ms (next.js: 5ms, application-code: 560ms)
+ GET /corretores 200 in 600ms (next.js: 6ms, application-code: 594ms)
+ GET /corretores 200 in 559ms (next.js: 4ms, application-code: 555ms)
+ GET /corretores 200 in 585ms (next.js: 4ms, application-code: 581ms)
+ GET /corretores 200 in 567ms (next.js: 5ms, application-code: 562ms)
+ GET /corretores 200 in 581ms (next.js: 5ms, application-code: 576ms)
+ GET /corretores 200 in 566ms (next.js: 7ms, application-code: 559ms)
+ GET /corretores 200 in 578ms (next.js: 6ms, application-code: 572ms)
+ GET /corretores 200 in 2.4s (next.js: 8ms, application-code: 2.4s)
+ POST /corretores 200 in 2.6s (next.js: 7ms, application-code: 2.6s)
+  └─ ƒ atualizarCorretor(2, {}) in 1233ms app/actions/mvp.ts
+ POST /corretores 200 in 1301ms (next.js: 4ms, application-code: 1296ms)
+  └─ ƒ atualizarCorretor(2, {}) in 558ms app/actions/mvp.ts
+ GET /leads 200 in 3.2s (next.js: 1264ms, application-code: 1971ms)
+ POST /leads 500 in 2.2s (next.js: 7ms, application-code: 2.2s)
+  └─ ƒ criarLead({}) in 1077ms app/actions/mvp.ts
+ GET /leads 200 in 1915ms (next.js: 4ms, application-code: 1911ms)
+ POST /leads 200 in 3.0s (next.js: 7ms, application-code: 3.0s)
+  └─ ƒ criarLead({}) in 1287ms app/actions/mvp.ts
+ GET /reservas 200 in 2.7s (next.js: 804ms, application-code: 1938ms)
+ GET /lotes 200 in 2.8s (next.js: 853ms, application-code: 1921ms)
+ GET /corretores 200 in 1363ms (next.js: 6ms, application-code: 1357ms)
+✓ Compiled in 212ms
+ GET /corretores 200 in 1930ms (next.js: 452ms, application-code: 1478ms)
+ GET /corretores 200 in 636ms (next.js: 7ms, application-code: 629ms)
+ GET /corretores 200 in 635ms (next.js: 6ms, application-code: 629ms)
+ GET /corretores 200 in 610ms (next.js: 7ms, application-code: 603ms)
+ GET /corretores 200 in 597ms (next.js: 6ms, application-code: 592ms)
+ GET /corretores 200 in 594ms (next.js: 4ms, application-code: 589ms)
+ GET /corretores 200 in 614ms (next.js: 7ms, application-code: 607ms)
+ GET /corretores 200 in 581ms (next.js: 5ms, application-code: 576ms)
+✓ Compiled in 98ms
+ GET /corretores 200 in 1880ms (next.js: 418ms, application-code: 1462ms)
+ GET /corretores 200 in 579ms (next.js: 5ms, application-code: 574ms)
+✓ Compiled in 185ms
+ GET /corretores 200 in 1807ms (next.js: 372ms, application-code: 1435ms)
+✓ Compiled in 98ms
+ GET /corretores 200 in 1746ms (next.js: 378ms, application-code: 1368ms)
+✓ Compiled in 94ms
+ GET /corretores 200 in 1950ms (next.js: 356ms, application-code: 1594ms)
+ GET /corretores 200 in 579ms (next.js: 6ms, application-code: 574ms)
+ GET /corretores 200 in 561ms (next.js: 5ms, application-code: 557ms)
+ GET /corretores 200 in 579ms (next.js: 5ms, application-code: 574ms)
+ GET /corretores 200 in 576ms (next.js: 4ms, application-code: 572ms)
+ GET /corretores 200 in 617ms (next.js: 5ms, application-code: 612ms)
+ GET /corretores 200 in 609ms (next.js: 6ms, application-code: 604ms)
+ GET /corretores 200 in 592ms (next.js: 4ms, application-code: 588ms)
+ GET /leads 200 in 2.7s (next.js: 427ms, application-code: 2.2s)
+ GET /corretores 200 in 1131ms (next.js: 7ms, application-code: 1124ms)
+ POST /corretores 200 in 2.9s (next.js: 7ms, application-code: 2.9s)
+  └─ ƒ atualizarCorretor(2, {}) in 1742ms app/actions/mvp.ts
+ GET /leads 200 in 2.5s (next.js: 6ms, application-code: 2.5s)
+ GET /corretores? 200 in 1732ms (next.js: 9ms, application-code: 1723ms)
+ GET /corretores? 200 in 1327ms (next.js: 5ms, application-code: 1322ms)
+✓ Compiled in 106ms
+ GET /corretores 200 in 1929ms (next.js: 448ms, application-code: 1481ms)
+ POST /api/auth/sign-out 200 in 1845ms (next.js: 998ms, application-code: 847ms)
+ GET /sign-in 200 in 801ms (next.js: 390ms, application-code: 411ms)
+ GET /sign-in 200 in 61ms (next.js: 7ms, application-code: 54ms)
+ POST /api/auth/sign-in/email 200 in 1309ms (next.js: 27ms, application-code: 1282ms)
+ GET / 200 in 2.7s (next.js: 526ms, application-code: 2.2s)
+ GET / 200 in 566ms (next.js: 5ms, application-code: 561ms)
+✓ Compiled in 403ms
+ GET / 200 in 3.1s (next.js: 581ms, application-code: 2.5s)
+ GET / 200 in 652ms (next.js: 6ms, application-code: 646ms)
+ GET /leads 200 in 2.5s (next.js: 560ms, application-code: 1912ms)
+ GET / 200 in 2.2s (next.js: 12ms, application-code: 2.2s)
+ GET /leads 200 in 1795ms (next.js: 5ms, application-code: 1790ms)
+✓ Compiled in 116ms
+ GET /leads 200 in 2.9s (next.js: 669ms, application-code: 2.2s)
+ GET /leads 200 in 614ms (next.js: 6ms, application-code: 608ms)
+ GET /leads 200 in 620ms (next.js: 6ms, application-code: 614ms)
+ GET /leads 200 in 648ms (next.js: 9ms, application-code: 639ms)
+ GET /leads 200 in 1210ms (next.js: 8ms, application-code: 1202ms)
+ GET /leads 200 in 629ms (next.js: 9ms, application-code: 620ms)
+ GET /leads 200 in 595ms (next.js: 5ms, application-code: 591ms)
+ GET /leads 200 in 594ms (next.js: 5ms, application-code: 589ms)
+✓ Compiled in 107ms
+ GET /leads 200 in 2.6s (next.js: 558ms, application-code: 1997ms)
+ GET /leads 200 in 612ms (next.js: 4ms, application-code: 608ms)
+ GET /leads 200 in 630ms (next.js: 5ms, application-code: 624ms)
+ GET /leads 200 in 605ms (next.js: 4ms, application-code: 601ms)
+ GET /leads 200 in 616ms (next.js: 4ms, application-code: 612ms)
+ GET /leads 200 in 606ms (next.js: 6ms, application-code: 600ms)
+ GET /leads 200 in 617ms (next.js: 5ms, application-code: 613ms)
+ GET /leads 200 in 625ms (next.js: 5ms, application-code: 620ms)
+✓ Compiled in 88ms
+ GET /leads 200 in 2.7s (next.js: 606ms, application-code: 2.1s)
+ GET /leads 200 in 712ms (next.js: 6ms, application-code: 706ms)
+✓ Compiled in 106ms
+ GET /leads 200 in 2.7s (next.js: 576ms, application-code: 2.1s)
+ GET /leads 200 in 742ms (next.js: 7ms, application-code: 735ms)
+ GET /leads 200 in 746ms (next.js: 8ms, application-code: 738ms)
+ GET /leads 200 in 699ms (next.js: 5ms, application-code: 693ms)
+ GET /leads 200 in 707ms (next.js: 5ms, application-code: 702ms)
+ GET /leads 200 in 710ms (next.js: 5ms, application-code: 704ms)
+ GET /leads 200 in 725ms (next.js: 6ms, application-code: 719ms)
+ GET /leads 200 in 744ms (next.js: 8ms, application-code: 736ms)
+✓ Compiled in 91ms
+ GET /leads 200 in 2.7s (next.js: 600ms, application-code: 2.1s)
+ GET /leads 200 in 777ms (next.js: 8ms, application-code: 768ms)
+ GET /leads 200 in 680ms (next.js: 5ms, application-code: 676ms)
+ GET /leads 200 in 703ms (next.js: 5ms, application-code: 698ms)
+ GET /leads 200 in 695ms (next.js: 5ms, application-code: 690ms)
+ GET /leads 200 in 714ms (next.js: 9ms, application-code: 705ms)
+ GET /leads 200 in 1307ms (next.js: 7ms, application-code: 1299ms)
+ GET /leads 200 in 1298ms (next.js: 5ms, application-code: 1293ms)
+ GET /clientes 200 in 2.5s (next.js: 1158ms, application-code: 1384ms)
+✓ Compiled in 268ms
+ GET /clientes 200 in 4.3s (next.js: 687ms, application-code: 3.6s)
+ GET /clientes 200 in 1803ms (next.js: 431ms, application-code: 1372ms)
+ GET /clientes 200 in 568ms (next.js: 6ms, application-code: 563ms)
+ GET /clientes 200 in 617ms (next.js: 5ms, application-code: 612ms)
+ GET /clientes 200 in 577ms (next.js: 4ms, application-code: 573ms)
+ GET /clientes 200 in 610ms (next.js: 5ms, application-code: 605ms)
+ GET /clientes 200 in 610ms (next.js: 5ms, application-code: 605ms)
+ GET /clientes 200 in 608ms (next.js: 5ms, application-code: 603ms)
+ GET /clientes 200 in 627ms (next.js: 41ms, application-code: 586ms)
+ GET /clientes 200 in 576ms (next.js: 5ms, application-code: 571ms)
+ GET /clientes 200 in 626ms (next.js: 6ms, application-code: 620ms)
+ GET /clientes 200 in 586ms (next.js: 6ms, application-code: 581ms)
+ GET /clientes 200 in 590ms (next.js: 4ms, application-code: 585ms)
+ GET /clientes 200 in 577ms (next.js: 6ms, application-code: 571ms)
+ GET /clientes 200 in 572ms (next.js: 4ms, application-code: 567ms)
+ GET /clientes 200 in 581ms (next.js: 4ms, application-code: 577ms)
+ GET /clientes 200 in 576ms (next.js: 5ms, application-code: 571ms)
+ GET /clientes 200 in 588ms (next.js: 5ms, application-code: 583ms)
+ GET /clientes 200 in 580ms (next.js: 5ms, application-code: 576ms)
+ GET /clientes 200 in 600ms (next.js: 6ms, application-code: 594ms)
+ GET /clientes 200 in 586ms (next.js: 5ms, application-code: 581ms)
+✓ Compiled in 139ms
+ GET /clientes 200 in 1951ms (next.js: 474ms, application-code: 1477ms)
+ GET /clientes 200 in 593ms (next.js: 6ms, application-code: 587ms)
+ GET /clientes 200 in 577ms (next.js: 4ms, application-code: 573ms)
+✓ Compiled in 150ms
+ GET /clientes 200 in 1806ms (next.js: 473ms, application-code: 1333ms)
+ GET /clientes 200 in 582ms (next.js: 5ms, application-code: 577ms)
+ GET /clientes 200 in 615ms (next.js: 5ms, application-code: 611ms)
+✓ Compiled in 131ms
+ GET /clientes 200 in 1814ms (next.js: 404ms, application-code: 1410ms)
+ GET /clientes 200 in 591ms (next.js: 6ms, application-code: 585ms)
+ GET /clientes 200 in 585ms (next.js: 5ms, application-code: 580ms)
+ GET /clientes 200 in 2.3s (next.js: 853ms, application-code: 1413ms)
+ GET /clientes 200 in 1835ms (next.js: 414ms, application-code: 1422ms)
+ GET /clientes 200 in 577ms (next.js: 5ms, application-code: 572ms)
+ GET /clientes 200 in 604ms (next.js: 6ms, application-code: 599ms)
+ GET /clientes 200 in 589ms (next.js: 6ms, application-code: 582ms)
+ GET /clientes 200 in 586ms (next.js: 5ms, application-code: 581ms)
+ GET /clientes 200 in 571ms (next.js: 6ms, application-code: 565ms)
+ GET /clientes 200 in 572ms (next.js: 4ms, application-code: 568ms)
+ GET /clientes 200 in 582ms (next.js: 5ms, application-code: 578ms)
+ GET /clientes 200 in 579ms (next.js: 5ms, application-code: 574ms)
+✓ Compiled in 240ms
+ GET /clientes 200 in 1830ms (next.js: 392ms, application-code: 1437ms)
+ GET /clientes 200 in 597ms (next.js: 7ms, application-code: 590ms)
+ GET /clientes 200 in 625ms (next.js: 6ms, application-code: 619ms)
+ GET /clientes 200 in 598ms (next.js: 5ms, application-code: 593ms)
+✓ Compiled in 94ms
+ GET /clientes 200 in 1729ms (next.js: 400ms, application-code: 1329ms)
+ GET /clientes 200 in 589ms (next.js: 5ms, application-code: 584ms)
+✓ Compiled in 81ms
+ GET /clientes 200 in 1944ms (next.js: 547ms, application-code: 1398ms)
+ GET /clientes 200 in 580ms (next.js: 6ms, application-code: 573ms)
+ GET /clientes 200 in 586ms (next.js: 5ms, application-code: 581ms)
+ GET /clientes 200 in 590ms (next.js: 5ms, application-code: 585ms)
+✓ Compiled in 89ms
+ GET /clientes 200 in 1789ms (next.js: 515ms, application-code: 1275ms)
+✓ Compiled in 97ms
+ GET /clientes 200 in 2.2s (next.js: 522ms, application-code: 1668ms)
+ GET /clientes 200 in 599ms (next.js: 5ms, application-code: 595ms)
+ GET /clientes 200 in 589ms (next.js: 5ms, application-code: 584ms)
+ GET /clientes 200 in 627ms (next.js: 5ms, application-code: 622ms)
+ GET /clientes 200 in 608ms (next.js: 6ms, application-code: 603ms)
+ GET /clientes 200 in 592ms (next.js: 6ms, application-code: 586ms)
+ GET /clientes 200 in 597ms (next.js: 6ms, application-code: 592ms)
+ GET /clientes 200 in 610ms (next.js: 7ms, application-code: 602ms)
+ GET /clientes 200 in 611ms (next.js: 4ms, application-code: 607ms)
+ GET /clientes 200 in 605ms (next.js: 6ms, application-code: 599ms)
+ GET /clientes 200 in 609ms (next.js: 5ms, application-code: 604ms)
+ GET /clientes 200 in 12ms (next.js: 4ms, application-code: 8ms)
+ GET /clientes 200 in 1207ms (next.js: 11ms, application-code: 1196ms)
+ GET /clientes 200 in 1980ms (next.js: 5ms, application-code: 1975ms)
+ GET /leads 200 in 2.8s (next.js: 442ms, application-code: 2.4s)
+ POST /leads 200 in 3.4s (next.js: 5ms, application-code: 3.4s)
+  └─ ƒ atualizarLead(2, {}) in 1287ms app/actions/mvp.ts
+ GET /reservas 200 in 2.7s (next.js: 587ms, application-code: 2.1s)
+ POST /api/auth/sign-out 200 in 1244ms (next.js: 445ms, application-code: 799ms)
+ GET /sign-in 200 in 98ms (next.js: 46ms, application-code: 52ms)
+ GET /sign-in 200 in 64ms (next.js: 6ms, application-code: 59ms)
+ POST /api/auth/sign-in/email 200 in 1052ms (next.js: 24ms, application-code: 1028ms)
+ GET / 200 in 2.0s (next.js: 40ms, application-code: 2.0s)
+ GET / 200 in 568ms (next.js: 5ms, application-code: 563ms)
+ GET /loteamentos 200 in 3.0s (next.js: 1232ms, application-code: 1778ms)
+▲ Next.js 16.2.6 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://10.81.0.130:3000
+- Environments: .env
+✓ Ready in 2.4s
+
+ GET /loteamentos 200 in 4.6s (next.js: 1552ms, application-code: 3.0s)
+▲ Next.js 16.2.6 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://10.81.0.130:3000
+- Environments: .env
+✓ Ready in 1157ms
+
+ GET /loteamentos 200 in 3.9s (next.js: 1375ms, application-code: 2.5s)
+✓ Compiled in 321ms
+ GET /loteamentos 200 in 2.3s (next.js: 533ms, application-code: 1762ms)
+ GET /loteamentos 200 in 1978ms (next.js: 165ms, application-code: 1813ms)
+ GET /loteamentos 200 in 579ms (next.js: 10ms, application-code: 569ms)
+ GET /loteamentos 200 in 606ms (next.js: 6ms, application-code: 600ms)
