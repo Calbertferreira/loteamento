@@ -15,6 +15,7 @@ import {
   ReceiptText,
   WalletCards,
   Target,
+  UserCog,
 } from "lucide-react"
 
 const ITEMS = [
@@ -29,6 +30,7 @@ const ITEMS = [
   { href: "/contratos", label: "Contratos", icon: ReceiptText },
   { href: "/financeiro", label: "Financeiro", icon: WalletCards, roles: ["ADMIN_GERAL", "ADMIN_EMPRESA"] },
   { href: "/empresa", label: "Empresa", icon: Building2 },
+  { href: "/usuarios", label: "Usuarios", icon: UserCog, roles: ["ADMIN_GERAL", "ADMIN_EMPRESA"] },
 ]
 
 export function SidebarNav({ papel }: { papel: string }) {

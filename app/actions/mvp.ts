@@ -1056,3 +1056,180 @@ export async function expirarReservasVencidas() {
   revalidatePath("/")
   return { expiradas: vencidas.length }
 }
+
+// ---------------------------------------------------------------------------
+// Gestão de Usuários
+// ---------------------------------------------------------------------------
+
+export async function listarUsuariosEmpresa() {
+  const { empresaId, papel } = await requireActiveEmpresa()
+
+  if (papel !== PAPEIS.ADMIN_GERAL && papel !== PAPEIS.ADMIN_EMPRESA) {
+    throw new Error("Acesso negado")
+  }
+
+  return db
+    .select({
+      userId: usuarioEmpresa.userId,
+      papel: usuarioEmpresa.papel,
+      createdAt: usuarioEmpresa.createdAt,
+      name: authUser.name,
+      email: authUser.email,
+    })
+    .from(usuarioEmpresa)
+    .innerJoin(authUser, eq(usuarioEmpresa.userId, authUser.id))
+    .where(eq(usuarioEmpresa.empresaId, empresaId))
+    .orderBy(usuarioEmpresa.createdAt)
+}
+
+export async function criarUsuario(formData: FormData) {
+  const { empresaId, papel, user } = await requireActiveEmpresa()
+
+  if (papel !== PAPEIS.ADMIN_GERAL && papel !== PAPEIS.ADMIN_EMPRESA) {
+    throw new Error("Acesso negado")
+  }
+
+  const nome = formText(formData, "nome")
+  const email = formText(formData, "email")
+  const senha = formText(formData, "senha")
+  const papelNovo = formText(formData, "papel")
+
+  if (!nome) throw new Error("Nome é obrigatório")
+  if (!email) throw new Error("E-mail é obrigatório")
+  if (!senha || senha.length < 8) throw new Error("Senha deve ter no mínimo 8 caracteres")
+
+  // Restrição de papel: ADMIN_EMPRESA não pode criar outro ADMIN_GERAL
+  const papeisPermitidos =
+    papel === PAPEIS.ADMIN_GERAL
+      ? [PAPEIS.ADMIN_GERAL, PAPEIS.ADMIN_EMPRESA, PAPEIS.GERENTE, PAPEIS.CORRETOR]
+      : [PAPEIS.ADMIN_EMPRESA, PAPEIS.GERENTE, PAPEIS.CORRETOR]
+
+  if (!papeisPermitidos.includes(papelNovo as typeof PAPEIS[keyof typeof PAPEIS])) {
+    throw new Error("Papel inválido")
+  }
+
+  const emailNormalizado = email.trim().toLowerCase()
+
+  // Verifica se usuário já existe
+  const [existente] = await db
+    .select()
+    .from(authUser)
+    .where(eq(authUser.email, emailNormalizado))
+    .limit(1)
+
+  const userId = existente?.id ?? crypto.randomUUID()
+
+  if (!existente) {
+    await db.insert(authUser).values({
+      id: userId,
+      name: nome,
+      email: emailNormalizado,
+      emailVerified: true,
+      role: papelNovo,
+    })
+  } else {
+    await db
+      .update(authUser)
+      .set({ name: nome, role: papelNovo, updatedAt: new Date() })
+      .where(eq(authUser.id, userId))
+  }
+
+  // Cria/atualiza credencial de senha
+  const password = await hashPassword(senha)
+  const [credential] = await db
+    .select()
+    .from(account)
+    .where(and(eq(account.userId, userId), eq(account.providerId, "credential")))
+    .limit(1)
+
+  if (credential) {
+    await db
+      .update(account)
+      .set({ password, updatedAt: new Date() })
+      .where(eq(account.id, credential.id))
+  } else {
+    await db.insert(account).values({
+      id: crypto.randomUUID(),
+      accountId: userId,
+      providerId: "credential",
+      userId,
+      password,
+    })
+  }
+
+  // Vincula à empresa com o papel escolhido (ou atualiza se já vinculado)
+  const [vinculoExistente] = await db
+    .select()
+    .from(usuarioEmpresa)
+    .where(and(eq(usuarioEmpresa.userId, userId), eq(usuarioEmpresa.empresaId, empresaId)))
+    .limit(1)
+
+  if (vinculoExistente) {
+    await db
+      .update(usuarioEmpresa)
+      .set({ papel: papelNovo })
+      .where(and(eq(usuarioEmpresa.userId, userId), eq(usuarioEmpresa.empresaId, empresaId)))
+  } else {
+    await db.insert(usuarioEmpresa).values({
+      userId,
+      empresaId,
+      papel: papelNovo,
+    })
+  }
+
+  await audit(empresaId, user.id, "usuario", userId, "CRIAR", { email: emailNormalizado, papelNovo })
+  revalidatePath("/usuarios")
+}
+
+export async function removerUsuarioEmpresa(userId: string) {
+  const { empresaId, papel, user } = await requireActiveEmpresa()
+
+  if (papel !== PAPEIS.ADMIN_GERAL && papel !== PAPEIS.ADMIN_EMPRESA) {
+    throw new Error("Acesso negado")
+  }
+
+  if (userId === user.id) {
+    throw new Error("Você não pode remover a si mesmo")
+  }
+
+  await db
+    .delete(usuarioEmpresa)
+    .where(and(eq(usuarioEmpresa.userId, userId), eq(usuarioEmpresa.empresaId, empresaId)))
+
+  await audit(empresaId, user.id, "usuario", userId, "REMOVER_VINCULO")
+  revalidatePath("/usuarios")
+}
+
+export async function alterarPapelUsuario(userId: string, papelNovo: string) {
+  const { empresaId, papel, user } = await requireActiveEmpresa()
+
+  if (papel !== PAPEIS.ADMIN_GERAL && papel !== PAPEIS.ADMIN_EMPRESA) {
+    throw new Error("Acesso negado")
+  }
+
+  if (userId === user.id) {
+    throw new Error("Você não pode alterar seu próprio papel")
+  }
+
+  const papeisPermitidos =
+    papel === PAPEIS.ADMIN_GERAL
+      ? [PAPEIS.ADMIN_GERAL, PAPEIS.ADMIN_EMPRESA, PAPEIS.GERENTE, PAPEIS.CORRETOR]
+      : [PAPEIS.ADMIN_EMPRESA, PAPEIS.GERENTE, PAPEIS.CORRETOR]
+
+  if (!papeisPermitidos.includes(papelNovo as typeof PAPEIS[keyof typeof PAPEIS])) {
+    throw new Error("Papel inválido")
+  }
+
+  await db
+    .update(usuarioEmpresa)
+    .set({ papel: papelNovo })
+    .where(and(eq(usuarioEmpresa.userId, userId), eq(usuarioEmpresa.empresaId, empresaId)))
+
+  await db
+    .update(authUser)
+    .set({ role: papelNovo, updatedAt: new Date() })
+    .where(eq(authUser.id, userId))
+
+  await audit(empresaId, user.id, "usuario", userId, "ALTERAR_PAPEL", { papelNovo })
+  revalidatePath("/usuarios")
+}
