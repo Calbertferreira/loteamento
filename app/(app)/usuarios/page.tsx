@@ -4,7 +4,7 @@ import {
   listarUsuariosEmpresa,
   criarUsuario,
   removerUsuarioEmpresa,
-  alterarPapelUsuario,
+  atualizarUsuario,
 } from "@/app/actions/mvp"
 import { PageHeader } from "@/components/page-header"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -45,13 +45,13 @@ export default async function UsuariosPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Usuarios"
-        description="Cadastre e gerencie usuarios com acesso a empresa ativa."
+        title="Usuários"
+        description="Cadastre e gerencie usuários com acesso à empresa ativa."
       />
 
       <Card>
         <CardHeader>
-          <CardTitle>Novo usuario</CardTitle>
+          <CardTitle>Novo usuário</CardTitle>
         </CardHeader>
         <CardContent>
           <form action={criarUsuario} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -72,7 +72,7 @@ export default async function UsuariosPage() {
               defaultValue={PAPEIS.CORRETOR}
             />
             <div className="sm:col-span-2 lg:col-span-4">
-              <SubmitButton>Cadastrar usuario</SubmitButton>
+              <SubmitButton>Cadastrar usuário</SubmitButton>
             </div>
           </form>
         </CardContent>
@@ -80,7 +80,7 @@ export default async function UsuariosPage() {
 
       <Card>
         <CardHeader>
-          <CardTitle>Usuarios cadastrados ({usuarios.length})</CardTitle>
+          <CardTitle>Usuários cadastrados ({usuarios.length})</CardTitle>
         </CardHeader>
         <CardContent>
           <Table>
@@ -90,7 +90,7 @@ export default async function UsuariosPage() {
                 <TableHead>E-mail</TableHead>
                 <TableHead>Papel</TableHead>
                 <TableHead>Desde</TableHead>
-                <TableHead>Acoes</TableHead>
+                <TableHead>Ações</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -117,24 +117,45 @@ export default async function UsuariosPage() {
                       {!ehVoce ? (
                         <details className="min-w-56">
                           <summary className="cursor-pointer text-sm text-primary">
-                            Gerenciar
+                            Editar
                           </summary>
                           <div className="mt-3 space-y-3 rounded-lg border border-border p-3">
                             <form
-                              action={async (fd: FormData) => {
-                                "use server"
-                                const novoPapel = fd.get("papel") as string
-                                await alterarPapelUsuario(u.userId, novoPapel)
-                              }}
-                              className="flex items-end gap-2"
+                              action={atualizarUsuario.bind(null, u.userId)}
+                              className="grid gap-3 sm:grid-cols-2"
                             >
+                              <Field
+                                label="Nome completo"
+                                name="nome"
+                                defaultValue={u.name}
+                                required
+                                className="sm:col-span-2"
+                              />
+                              <Field
+                                label="E-mail"
+                                name="email"
+                                type="email"
+                                defaultValue={u.email}
+                                required
+                                className="sm:col-span-2"
+                              />
+                              <Field
+                                label="Nova senha"
+                                name="senha"
+                                type="password"
+                                placeholder="Deixe em branco para manter"
+                                className="sm:col-span-2"
+                              />
                               <SelectField
-                                label="Alterar papel"
+                                label="Papel"
                                 name="papel"
                                 defaultValue={u.papel}
                                 options={papeisDisponiveis}
+                                className="sm:col-span-2"
                               />
-                              <SubmitButton>Salvar</SubmitButton>
+                              <div className="sm:col-span-2">
+                                <SubmitButton>Salvar edição</SubmitButton>
+                              </div>
                             </form>
                             <form action={removerUsuarioEmpresa.bind(null, u.userId)}>
                               <SecondaryButton>Remover da empresa</SecondaryButton>
@@ -151,7 +172,7 @@ export default async function UsuariosPage() {
               {usuarios.length === 0 && (
                 <TableRow>
                   <TableCell colSpan={5} className="text-muted-foreground">
-                    Nenhum usuario cadastrado.
+                    Nenhum usuário cadastrado.
                   </TableCell>
                 </TableRow>
               )}

@@ -36,7 +36,7 @@ import {
   formNumberString,
   formText,
 } from "@/lib/form"
-import { LOTE_STATUS, PAPEIS, PROPOSTA_STATUS } from "@/lib/constants"
+import { LOTE_STATUS, PAPEIS, PROPOSTA_STATUS, type Papel } from "@/lib/constants"
 
 async function audit(
   empresaId: number,
@@ -131,13 +131,23 @@ async function garantirAcessoCorretor({
       name: nome,
       email: emailNormalizado,
       emailVerified: true,
-      role: "CORRETOR",
+      role: PAPEIS.CORRETOR,
     })
   } else {
-    await db
-      .update(authUser)
-      .set({ name: nome, role: existente.role ?? "CORRETOR", updatedAt: new Date() })
-      .where(eq(authUser.id, userId))
+    const vinculosExistentes = await db
+      .select({ papel: usuarioEmpresa.papel })
+      .from(usuarioEmpresa)
+      .where(eq(usuarioEmpresa.userId, userId))
+
+    const possuiPerfilNaoCorretor =
+      existente.role !== PAPEIS.CORRETOR ||
+      vinculosExistentes.some((v) => v.papel !== PAPEIS.CORRETOR)
+
+    if (possuiPerfilNaoCorretor) {
+      throw new Error(
+        "Este e-mail ja pertence a um usuario administrativo. Use outro e-mail para o corretor ou edite o usuario existente.",
+      )
+    }
   }
 
   await db
@@ -151,29 +161,16 @@ async function garantirAcessoCorretor({
       target: [usuarioEmpresa.userId, usuarioEmpresa.empresaId],
     })
 
-  if (senha) {
+  if (!existente && senha) {
     if (senha.length < 8) throw new Error("Senha de acesso deve ter no minimo 8 caracteres")
     const password = await hashPassword(senha)
-    const [credential] = await db
-      .select()
-      .from(account)
-      .where(and(eq(account.userId, userId), eq(account.providerId, "credential")))
-      .limit(1)
-
-    if (credential) {
-      await db
-        .update(account)
-        .set({ password, updatedAt: new Date() })
-        .where(eq(account.id, credential.id))
-    } else {
-      await db.insert(account).values({
-        id: crypto.randomUUID(),
-        accountId: userId,
-        providerId: "credential",
-        userId,
-        password,
-      })
-    }
+    await db.insert(account).values({
+      id: crypto.randomUUID(),
+      accountId: userId,
+      providerId: "credential",
+      userId,
+      password,
+    })
   }
 
   return userId
@@ -1178,6 +1175,88 @@ export async function criarUsuario(formData: FormData) {
   }
 
   await audit(empresaId, user.id, "usuario", userId, "CRIAR", { email: emailNormalizado, papelNovo })
+  revalidatePath("/usuarios")
+}
+
+export async function atualizarUsuario(userId: string, formData: FormData) {
+  const { empresaId, papel, user } = await requireActiveEmpresa()
+  if (papel !== PAPEIS.ADMIN_GERAL && papel !== PAPEIS.ADMIN_EMPRESA) {
+    throw new Error("Sem permissao para editar usuarios")
+  }
+  if (userId === user.id) {
+    throw new Error("Edite seus dados pessoais pelo menu da conta")
+  }
+
+  const nome = formText(formData, "nome")
+  const email = formText(formData, "email").toLowerCase()
+  const papelNovo = formText(formData, "papel")
+  const senha = formText(formData, "senha")
+
+  if (!nome) throw new Error("Nome e obrigatorio")
+  if (!email || !email.includes("@")) throw new Error("E-mail invalido")
+  if (!Object.values(PAPEIS).includes(papelNovo as Papel)) {
+    throw new Error("Papel invalido")
+  }
+  if (papel !== PAPEIS.ADMIN_GERAL && papelNovo === PAPEIS.ADMIN_GERAL) {
+    throw new Error("Somente o administrador geral pode atribuir esse papel")
+  }
+  if (senha && senha.length < 8) {
+    throw new Error("A senha deve ter pelo menos 8 caracteres")
+  }
+
+  const [vinculo] = await db
+    .select({ id: usuarioEmpresa.id })
+    .from(usuarioEmpresa)
+    .where(and(eq(usuarioEmpresa.userId, userId), eq(usuarioEmpresa.empresaId, empresaId)))
+    .limit(1)
+
+  if (!vinculo) throw new Error("Usuario nao pertence a empresa ativa")
+
+  const [emailExistente] = await db
+    .select({ id: authUser.id })
+    .from(authUser)
+    .where(eq(authUser.email, email))
+    .limit(1)
+
+  if (emailExistente && emailExistente.id !== userId) {
+    throw new Error("Ja existe outro usuario com este e-mail")
+  }
+
+  await db
+    .update(authUser)
+    .set({ name: nome, email, role: papelNovo, updatedAt: new Date() })
+    .where(eq(authUser.id, userId))
+
+  await db
+    .update(usuarioEmpresa)
+    .set({ papel: papelNovo })
+    .where(and(eq(usuarioEmpresa.userId, userId), eq(usuarioEmpresa.empresaId, empresaId)))
+
+  if (senha) {
+    const password = await hashPassword(senha)
+    const [credential] = await db
+      .select({ id: account.id })
+      .from(account)
+      .where(and(eq(account.userId, userId), eq(account.providerId, "credential")))
+      .limit(1)
+
+    if (credential) {
+      await db
+        .update(account)
+        .set({ password, updatedAt: new Date() })
+        .where(eq(account.id, credential.id))
+    } else {
+      await db.insert(account).values({
+        id: crypto.randomUUID(),
+        accountId: userId,
+        providerId: "credential",
+        userId,
+        password,
+      })
+    }
+  }
+
+  await audit(empresaId, user.id, "usuario", userId, "EDITAR", { email, papelNovo })
   revalidatePath("/usuarios")
 }
 

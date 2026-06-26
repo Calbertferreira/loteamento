@@ -1,6 +1,6 @@
 import { auth } from "@/lib/auth"
 import { db } from "@/lib/db"
-import { usuarioEmpresa, empresa } from "@/lib/db/schema"
+import { usuarioEmpresa, empresa, user as authUser } from "@/lib/db/schema"
 import { and, eq } from "drizzle-orm"
 import { headers, cookies } from "next/headers"
 
@@ -11,6 +11,11 @@ export type SessionUser = {
   name: string
   email: string
   role: string
+}
+
+function resolveEffectivePapel(globalRole?: string | null, vinculoPapel?: string | null) {
+  if (globalRole === "ADMIN_GERAL") return "ADMIN_GERAL"
+  return vinculoPapel ?? globalRole ?? "CORRETOR"
 }
 
 export async function getSessionUser(): Promise<SessionUser | null> {
@@ -37,16 +42,23 @@ export async function getUserId(): Promise<string> {
 
 /** Empresas às quais o usuário tem vínculo (com seu papel em cada uma). */
 export async function getUserEmpresas(userId: string) {
-  return db
+  const rows = await db
     .select({
       id: empresa.id,
       razaoSocial: empresa.razaoSocial,
       nomeFantasia: empresa.nomeFantasia,
       papel: usuarioEmpresa.papel,
+      globalRole: authUser.role,
     })
     .from(usuarioEmpresa)
     .innerJoin(empresa, eq(usuarioEmpresa.empresaId, empresa.id))
+    .innerJoin(authUser, eq(authUser.id, usuarioEmpresa.userId))
     .where(and(eq(usuarioEmpresa.userId, userId), eq(empresa.ativo, true)))
+
+  return rows.map(({ globalRole, papel, ...row }) => ({
+    ...row,
+    papel: resolveEffectivePapel(globalRole, papel),
+  }))
 }
 
 /**
@@ -89,7 +101,7 @@ export async function requireActiveEmpresa() {
   return {
     user,
     empresaId,
-    papel: vinculo[0]?.papel ?? "CORRETOR",
+    papel: resolveEffectivePapel(user.role, vinculo[0]?.papel),
   }
 }
 

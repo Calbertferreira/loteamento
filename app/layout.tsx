@@ -2,6 +2,7 @@ import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { Geist, Geist_Mono } from 'next/font/google'
 import { Toaster } from '@/components/ui/sonner'
+import { PwaRegister } from '@/components/pwa-register'
 import './globals.css'
 
 const geistSans = Geist({ variable: '--font-geist-sans', subsets: ['latin'] })
@@ -15,6 +16,12 @@ export const metadata: Metadata = {
   description:
     'Plataforma multiempresa para gestão de loteamentos, lotes, clientes, corretores e propostas de venda.',
   generator: 'v0.app',
+  manifest: '/manifest.webmanifest',
+  appleWebApp: {
+    capable: true,
+    title: 'TerraGestão',
+    statusBarStyle: 'default',
+  },
   icons: {
     icon: [
       {
@@ -54,6 +61,7 @@ export default function RootLayout({
     >
       <body className="font-sans antialiased bg-background text-foreground">
         {children}
+        <PwaRegister />
         <Toaster richColors position="top-right" />
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
