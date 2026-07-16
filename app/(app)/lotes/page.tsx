@@ -10,7 +10,15 @@ import { lote, loteamento, quadra } from "@/lib/db/schema"
 import { formatCurrency, formatNumber, LOTE_STATUS, LOTE_STATUS_LABEL } from "@/lib/constants"
 import { requireActiveEmpresa } from "@/lib/session"
 
-export default async function LotesPage() {
+type LotesPageProps = {
+  searchParams?: Promise<{
+    erro?: string | string[]
+  }>
+}
+
+export default async function LotesPage({ searchParams }: LotesPageProps) {
+  const params = await searchParams
+  const erro = Array.isArray(params?.erro) ? params.erro[0] : params?.erro
   const { empresaId } = await requireActiveEmpresa()
   const [lotes, quadras, loteamentos] = await Promise.all([
     db.select().from(lote).where(and(eq(lote.empresaId, empresaId), isNull(lote.deletedAt))),
@@ -29,6 +37,15 @@ export default async function LotesPage() {
   return (
     <div className="space-y-6">
       <PageHeader title="Lotes" description="Controle disponibilidade, preco, area e historico comercial dos lotes." />
+      {erro && (
+        <div
+          role="alert"
+          className="rounded-lg border border-destructive/30 bg-destructive/10 p-4 text-sm text-destructive"
+        >
+          <p className="font-medium">Não foi possível concluir a ação</p>
+          <p className="mt-1">{erro}</p>
+        </div>
+      )}
       <Card>
         <CardHeader>
           <CardTitle>Novo lote</CardTitle>

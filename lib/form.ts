@@ -8,9 +8,14 @@ export function formNullable(formData: FormData, name: string) {
 }
 
 export function formNumberString(formData: FormData, name: string, fallback = "0") {
-  const raw = formText(formData, name).replace(/./g, "").replace(",", ".")
-  if (!raw) return fallback
-  const parsed = Number.parseFloat(raw)
+  const value = formText(formData, name)
+  if (!value) return fallback
+
+  const normalized = value.includes(",")
+    ? value.replace(/\./g, "").replace(",", ".")
+    : value
+
+  const parsed = Number.parseFloat(normalized)
   return Number.isFinite(parsed) ? parsed.toFixed(2) : fallback
 }
 

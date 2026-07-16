@@ -1,6 +1,7 @@
 "use server"
 
 import { revalidatePath } from "next/cache"
+import { redirect } from "next/navigation"
 import { and, eq, isNull, lt } from "drizzle-orm"
 import { hashPassword } from "better-auth/crypto"
 import { db } from "@/lib/db"
@@ -99,6 +100,10 @@ async function getLoteDaEmpresa(loteId: number, empresaId: number) {
     .limit(1)
   if (!registro) throw new Error("Lote nao encontrado")
   return registro
+}
+
+function redirecionarErroLotes(mensagem: string): never {
+  redirect(`/lotes?erro=${encodeURIComponent(mensagem)}`)
 }
 
 async function garantirAcessoCorretor({
@@ -350,7 +355,11 @@ export async function criarLote(formData: FormData) {
 export async function atualizarLote(id: number, formData: FormData) {
   const { empresaId, user } = await requireActiveEmpresa()
   const atual = await getLoteDaEmpresa(id, empresaId)
-  if (atual.status === LOTE_STATUS.VENDIDO) throw new Error("Lote vendido nao pode ser alterado")
+  if (atual.status === LOTE_STATUS.VENDIDO) {
+    redirecionarErroLotes(
+      "Este lote está vendido e não pode ser alterado. Para preservar o histórico comercial, mantenha o cadastro como está.",
+    )
+  }
 
   const quadraId = formInt(formData, "quadraId")
   const [q] = await db
@@ -395,7 +404,9 @@ export async function arquivarLote(id: number) {
   const { empresaId, user } = await requireActiveEmpresa()
   const atual = await getLoteDaEmpresa(id, empresaId)
   if (atual.status === LOTE_STATUS.VENDIDO) {
-    throw new Error("Lote vendido nao pode ser excluido")
+    redirecionarErroLotes(
+      "Este lote está vendido e não pode ser excluído. Para manter o histórico comercial, ele deve permanecer cadastrado.",
+    )
   }
 
   const [historico] = await db
@@ -420,7 +431,9 @@ export async function arquivarLote(id: number) {
     .limit(1)
 
   if (historico || reserva || propostaVinculada || contratoVinculado) {
-    throw new Error("Nao e possivel excluir lote com historico comercial")
+    redirecionarErroLotes(
+      "Este lote possui histórico comercial, reserva, proposta ou contrato vinculado. Por isso, ele não pode ser excluído.",
+    )
   }
 
   await db
